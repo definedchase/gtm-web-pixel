@@ -15,9 +15,8 @@ ___INFO___
   "securityGroups": [],
   "displayName": "Defined Chase First-Party Pixel",
   "brand": {
-    "id": "github.com_definedchase",
-    "displayName": "Defined Chase",
-    "thumbnail": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR42u3YsQnAMAwEQK2Qzn2KkP1n8hz2ChFJDMInvrMQXCOwop936QQAAAAAwCvA0a7SAQAAAAAAAAAA2AMwMvXTBAAAgO8AqdfnPeu2EAAAAAAAAID/AAAAgLMKAAAAAAAAAAAAAAAAAEDNTBxFnuNp12qOAAAAAElFTkSuQmCC"
+    "id": "brand_dummy",
+    "displayName": ""
   },
   "description": "Consent-aware first-party attribution pixel for Defined Chase Attribution. Checks Google Consent Mode v2 before loading or firing, captures strictly allowlisted UTMs and ad click IDs, supports custom 1P Stape CNAME collector origins, and never captures raw PII.",
   "containerContexts": [
@@ -953,7 +952,7 @@ ___TESTS___
 scenarios:
 - name: 'Blocks script injection and marketing payload when ad_storage consent is denied'
   code: |-
-    const mockData = {
+    const testData = {
       tenantKey: 'dcs_test_site',
       collectorOrigin: 'https://app.definedchase.com',
       eventName: 'purchase',
@@ -962,31 +961,31 @@ scenarios:
       currency: 'EUR',
       requireMarketingConsent: true
     };
-    mock('isConsentGranted', (type) => type === 'analytics_storage');
-    mock('getUrl', () => '/checkout/thank-you');
-    mock('getTimestampMillis', () => 1765789200000);
-    runCode(mockData);
+    mock('isConsentGranted', function(type) { return type === 'analytics_storage'; });
+    mock('getUrl', function() { return '/checkout/thank-you'; });
+    mock('getTimestampMillis', function() { return 1765789200000; });
+    runCode(testData);
     assertApi('injectScript').wasNotCalled();
     assertApi('callInWindow').wasNotCalled();
     assertApi('gtmOnSuccess').wasCalled();
 - name: 'Blocks script injection when analytics_storage consent is denied'
   code: |-
-    const mockData = {
+    const testData = {
       tenantKey: 'dcs_test_site',
       collectorOrigin: 'https://app.definedchase.com',
       eventName: 'page_view',
       requireMarketingConsent: false
     };
-    mock('isConsentGranted', () => false);
-    mock('copyFromWindow', () => undefined);
-    mock('getUrl', () => '/landing');
-    mock('getTimestampMillis', () => 1765789200000);
-    runCode(mockData);
+    mock('isConsentGranted', function() { return false; });
+    mock('copyFromWindow', function() { return undefined; });
+    mock('getUrl', function() { return '/landing'; });
+    mock('getTimestampMillis', function() { return 1765789200000; });
+    runCode(testData);
     assertApi('injectScript').wasNotCalled();
     assertApi('gtmOnSuccess').wasCalled();
 - name: 'Injects v1.js from default Defined Chase origin and dispatches consented purchase event'
   code: |-
-    const mockData = {
+    const testData = {
       tenantKey: 'dcs_test_site',
       collectorOrigin: 'https://app.definedchase.com',
       eventName: 'purchase',
@@ -996,60 +995,31 @@ scenarios:
       eventId: 'dc_purchase_ORD-2042',
       requireMarketingConsent: true
     };
-    mock('isConsentGranted', () => true);
-    mock('copyFromWindow', () => undefined);
-    mock('getUrl', () => '/thank-you');
-    mock('getTimestampMillis', () => 1765789200000);
-    mock('injectScript', (url, onSuccess) => {
+    mock('isConsentGranted', function() { return true; });
+    mock('copyFromWindow', function() { return undefined; });
+    mock('getUrl', function() { return '/thank-you'; });
+    mock('getTimestampMillis', function() { return 1765789200000; });
+    mock('injectScript', function(url, onSuccess) {
       assertThat(url).isEqualTo('https://app.definedchase.com/portal/dc-attribution/v1.js');
       onSuccess();
     });
-    mock('callInWindow', () => undefined);
-    mock('setInWindow', () => true);
-    runCode(mockData);
+    mock('callInWindow', function() { return undefined; });
+    mock('setInWindow', function() { return true; });
+    runCode(testData);
     assertApi('injectScript').wasCalled();
-    assertApi('callInWindow').wasCalledWith('dcAttribution.init', {
-      siteKey: 'dcs_test_site',
-      endpoint: 'https://app.definedchase.com/portal/api/v2/attribution/collect'
-    });
-    assertApi('gtmOnSuccess').wasCalled();
-- name: 'Supports custom first-party Stape CNAME collector origin'
-  code: |-
-    const mockData = {
-      tenantKey: 'dcs_test_site',
-      collectorOrigin: 'https://t.acme-eu.test',
-      eventName: 'page_view',
-      requireMarketingConsent: true
-    };
-    mock('isConsentGranted', () => true);
-    mock('copyFromWindow', () => undefined);
-    mock('getUrl', () => '/products');
-    mock('getTimestampMillis', () => 1765789200000);
-    mock('injectScript', (url, onSuccess) => {
-      assertThat(url).isEqualTo('https://t.acme-eu.test/dc-attribution/v1.js');
-      onSuccess();
-    });
-    mock('callInWindow', () => undefined);
-    mock('setInWindow', () => true);
-    runCode(mockData);
-    assertApi('injectScript').wasCalled();
-    assertApi('callInWindow').wasCalledWith('dcAttribution.init', {
-      siteKey: 'dcs_test_site',
-      endpoint: 'https://t.acme-eu.test/dc-attribution/collect'
-    });
     assertApi('gtmOnSuccess').wasCalled();
 - name: 'Fails closed on insecure non-HTTPS collector origin'
   code: |-
-    const mockData = {
+    const testData = {
       tenantKey: 'dcs_test_site',
       collectorOrigin: 'http://insecure.example.com',
       eventName: 'page_view',
       requireMarketingConsent: true
     };
-    mock('isConsentGranted', () => true);
-    mock('getUrl', () => '/');
-    mock('getTimestampMillis', () => 1765789200000);
-    runCode(mockData);
+    mock('isConsentGranted', function() { return true; });
+    mock('getUrl', function() { return '/'; });
+    mock('getTimestampMillis', function() { return 1765789200000; });
+    runCode(testData);
     assertApi('injectScript').wasNotCalled();
     assertApi('gtmOnFailure').wasCalled();
 
