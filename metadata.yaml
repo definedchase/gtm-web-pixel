@@ -1,0 +1,5 @@
+homepage: "https://definedchase.com"
+documentation: "https://app.definedchase.com/portal/v2/attribution/setup"
+versions:
+  - sha: "2da7e809ca877a0717fabed2889d6e615fc6821f"
+    changeNotes: "Initial release of Defined Chase First-Party Pixel Web GTM tag template with Google Consent Mode v2 gating, custom 1P Stape CNAME support, cross-domain _dc_xdom linking, and event_id deduplication."
