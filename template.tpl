@@ -37,7 +37,7 @@ ___TEMPLATE_PARAMETERS___
     "name": "tenantKey",
     "displayName": "Site / Tenant Key (site_key)",
     "simpleValueType": true,
-    "help": "Your Defined Chase Attribution site_key from Portal -> Attribution Setup (for example: dcs_test_site).",
+    "help": "Your Defined Chase Attribution site_key from Portal -\u003e Attribution Setup (for example: dcs_test_site).",
     "valueValidators": [
       {
         "type": "NON_EMPTY"
@@ -123,7 +123,7 @@ ___TEMPLATE_PARAMETERS___
   {
     "type": "GROUP",
     "name": "ecommerceGroup",
-    "displayName": "Order & Deduplication (Optional)",
+    "displayName": "Order \u0026 Deduplication (Optional)",
     "groupStyle": "ZIPPY_OPEN",
     "subParams": [
       {
@@ -152,14 +152,14 @@ ___TEMPLATE_PARAMETERS___
         "name": "eventId",
         "displayName": "Deduplication Event ID (event_id)",
         "simpleValueType": true,
-        "help": "Shared event_id for browser + server deduplication. When blank and Order ID is set, auto-derives dc_<event>_<orderId>."
+        "help": "Shared event_id for browser + server deduplication. When blank and Order ID is set, auto-derives dc_\u003cevent\u003e_\u003corderId\u003e."
       }
     ]
   },
   {
     "type": "GROUP",
     "name": "consentAndPrivacyGroup",
-    "displayName": "Consent & Cross-Domain Settings",
+    "displayName": "Consent \u0026 Cross-Domain Settings",
     "groupStyle": "ZIPPY_OPEN",
     "subParams": [
       {
@@ -950,7 +950,7 @@ ___WEB_PERMISSIONS___
 ___TESTS___
 
 scenarios:
-- name: 'Blocks script injection and marketing payload when ad_storage consent is denied'
+- name: Blocks script injection when ad storage consent is denied
   code: |-
     const testData = {
       tenantKey: 'dcs_test_site',
@@ -968,7 +968,7 @@ scenarios:
     assertApi('injectScript').wasNotCalled();
     assertApi('callInWindow').wasNotCalled();
     assertApi('gtmOnSuccess').wasCalled();
-- name: 'Blocks script injection when analytics_storage consent is denied'
+- name: Blocks script injection when analytics storage consent is denied
   code: |-
     const testData = {
       tenantKey: 'dcs_test_site',
@@ -983,7 +983,7 @@ scenarios:
     runCode(testData);
     assertApi('injectScript').wasNotCalled();
     assertApi('gtmOnSuccess').wasCalled();
-- name: 'Injects v1.js from default Defined Chase origin and dispatches consented purchase event'
+- name: Injects first party pixel and dispatches consented purchase event
   code: |-
     const testData = {
       tenantKey: 'dcs_test_site',
@@ -1008,7 +1008,7 @@ scenarios:
     runCode(testData);
     assertApi('injectScript').wasCalled();
     assertApi('gtmOnSuccess').wasCalled();
-- name: 'Fails closed on insecure non-HTTPS collector origin'
+- name: Fails closed on insecure non HTTPS collector origin
   code: |-
     const testData = {
       tenantKey: 'dcs_test_site',
@@ -1028,4 +1028,5 @@ ___NOTES___
 
 Defined Chase First-Party Pixel — Web GTM Community Template (v1.0.0).
 Maintained by Defined Chase (https://app.definedchase.com).
+
 
