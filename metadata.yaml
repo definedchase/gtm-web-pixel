@@ -4,5 +4,5 @@ versions:
   # Replace <COMMIT_SHA> with the full 40-character Git commit SHA after publishing
   # this folder to its dedicated public GitHub repository (e.g. definedchase/gtm-web-pixel)
   # before submitting to https://tagmanager.google.com/gallery/.
-  - sha: "4fb85335ecdd3b094be4842b445cad889f9fcf58"
+  - sha: "a2616fdcd7769a1ff2b55ca565824e5e3a0d42a0"
     changeNotes: "Initial release of Defined Chase First-Party Pixel Web GTM tag template with Google Consent Mode v2 gating, custom 1P Stape CNAME support, cross-domain _dc_xdom linking, and event_id deduplication."
