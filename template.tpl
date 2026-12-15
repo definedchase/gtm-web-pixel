@@ -1,9 +1,10 @@
-___TERMS_OF_SERVICE___
+﻿___TERMS_OF_SERVICE___
 
 By creating or modifying this file you agree to Google Tag Manager's Community
 Template Gallery Developer Terms of Service available at
 https://developers.google.com/tag-manager/gallery-tos (or such other URL as
 Google may provide), as modified from time to time.
+
 
 ___INFO___
 
@@ -15,7 +16,8 @@ ___INFO___
   "displayName": "Defined Chase First-Party Pixel",
   "brand": {
     "id": "github.com_definedchase",
-    "displayName": "Defined Chase"
+    "displayName": "Defined Chase",
+    "thumbnail": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR42u3YsQnAMAwEQK2Qzn2KkP1n8hz2ChFJDMInvrMQXCOwop936QQAAAAAwCvA0a7SAQAAAAAAAAAA2AMwMvXTBAAAgO8AqdfnPeu2EAAAAAAAAID/AAAAgLMKAAAAAAAAAAAAAAAAAEDNTBxFnuNp12qOAAAAAElFTkSuQmCC"
   },
   "description": "Consent-aware first-party attribution pixel for Defined Chase Attribution. Checks Google Consent Mode v2 before loading or firing, captures strictly allowlisted UTMs and ad click IDs, supports custom 1P Stape CNAME collector origins, and never captures raw PII.",
   "containerContexts": [
@@ -26,6 +28,7 @@ ___INFO___
     "CONVERSIONS"
   ]
 }
+
 
 ___TEMPLATE_PARAMETERS___
 
@@ -194,6 +197,7 @@ ___TEMPLATE_PARAMETERS___
     ]
   }
 ]
+
 
 ___SANDBOXED_JS_FOR_WEB_TEMPLATE___
 
@@ -441,6 +445,7 @@ if (typeof existingTracker === 'function') {
 } else {
   injectScript(scriptUrl, dispatchPixelEvent, data.gtmOnFailure, 'dc_attribution_v1');
 }
+
 
 ___WEB_PERMISSIONS___
 
@@ -942,6 +947,7 @@ ___WEB_PERMISSIONS___
   }
 ]
 
+
 ___TESTS___
 
 scenarios:
@@ -1046,6 +1052,7 @@ scenarios:
     runCode(mockData);
     assertApi('injectScript').wasNotCalled();
     assertApi('gtmOnFailure').wasCalled();
+
 
 ___NOTES___
 
