@@ -5,7 +5,6 @@ Template Gallery Developer Terms of Service available at
 https://developers.google.com/tag-manager/gallery-tos (or such other URL as
 Google may provide), as modified from time to time.
 
-
 ___INFO___
 
 {
@@ -15,7 +14,7 @@ ___INFO___
   "securityGroups": [],
   "displayName": "Defined Chase First-Party Pixel",
   "brand": {
-    "id": "definedchase",
+    "id": "github.com_definedchase",
     "displayName": "Defined Chase"
   },
   "description": "Consent-aware first-party attribution pixel for Defined Chase Attribution. Checks Google Consent Mode v2 before loading or firing, captures strictly allowlisted UTMs and ad click IDs, supports custom 1P Stape CNAME collector origins, and never captures raw PII.",
@@ -24,11 +23,9 @@ ___INFO___
   ],
   "categories": [
     "ANALYTICS",
-    "CONVERSIONS",
-    "MARKETING"
+    "CONVERSIONS"
   ]
 }
-
 
 ___TEMPLATE_PARAMETERS___
 
@@ -197,7 +194,6 @@ ___TEMPLATE_PARAMETERS___
     ]
   }
 ]
-
 
 ___SANDBOXED_JS_FOR_WEB_TEMPLATE___
 
@@ -446,7 +442,6 @@ if (typeof existingTracker === 'function') {
   injectScript(scriptUrl, dispatchPixelEvent, data.gtmOnFailure, 'dc_attribution_v1');
 }
 
-
 ___WEB_PERMISSIONS___
 
 [
@@ -465,10 +460,6 @@ ___WEB_PERMISSIONS___
               {
                 "type": 1,
                 "string": "https://app.definedchase.com/portal/dc-attribution/v1.js"
-              },
-              {
-                "type": 1,
-                "string": "https://*/dc-attribution/v1.js"
               }
             ]
           }
@@ -495,106 +486,274 @@ ___WEB_PERMISSIONS___
               {
                 "type": 3,
                 "mapKey": [
-                  { "type": 1, "string": "key" },
-                  { "type": 1, "string": "read" },
-                  { "type": 1, "string": "write" },
-                  { "type": 1, "string": "execute" }
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
                 ],
                 "mapValue": [
-                  { "type": 1, "string": "__dcPixel" },
-                  { "type": 8, "boolean": true },
-                  { "type": 8, "boolean": true },
-                  { "type": 8, "boolean": false }
+                  {
+                    "type": 1,
+                    "string": "__dcPixel"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  }
                 ]
               },
               {
                 "type": 3,
                 "mapKey": [
-                  { "type": 1, "string": "key" },
-                  { "type": 1, "string": "read" },
-                  { "type": 1, "string": "write" },
-                  { "type": 1, "string": "execute" }
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
                 ],
                 "mapValue": [
-                  { "type": 1, "string": "dcTrack" },
-                  { "type": 8, "boolean": true },
-                  { "type": 8, "boolean": false },
-                  { "type": 8, "boolean": true }
+                  {
+                    "type": 1,
+                    "string": "dcTrack"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
                 ]
               },
               {
                 "type": 3,
                 "mapKey": [
-                  { "type": 1, "string": "key" },
-                  { "type": 1, "string": "read" },
-                  { "type": 1, "string": "write" },
-                  { "type": 1, "string": "execute" }
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
                 ],
                 "mapValue": [
-                  { "type": 1, "string": "dcAttribution.init" },
-                  { "type": 8, "boolean": false },
-                  { "type": 8, "boolean": false },
-                  { "type": 8, "boolean": true }
+                  {
+                    "type": 1,
+                    "string": "dcAttribution.init"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
                 ]
               },
               {
                 "type": 3,
                 "mapKey": [
-                  { "type": 1, "string": "key" },
-                  { "type": 1, "string": "read" },
-                  { "type": 1, "string": "write" },
-                  { "type": 1, "string": "execute" }
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
                 ],
                 "mapValue": [
-                  { "type": 1, "string": "dcAttribution.setConsent" },
-                  { "type": 8, "boolean": false },
-                  { "type": 8, "boolean": false },
-                  { "type": 8, "boolean": true }
+                  {
+                    "type": 1,
+                    "string": "dcAttribution.setConsent"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
                 ]
               },
               {
                 "type": 3,
                 "mapKey": [
-                  { "type": 1, "string": "key" },
-                  { "type": 1, "string": "read" },
-                  { "type": 1, "string": "write" },
-                  { "type": 1, "string": "execute" }
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
                 ],
                 "mapValue": [
-                  { "type": 1, "string": "dcAttribution.track" },
-                  { "type": 8, "boolean": true },
-                  { "type": 8, "boolean": false },
-                  { "type": 8, "boolean": true }
+                  {
+                    "type": 1,
+                    "string": "dcAttribution.track"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
                 ]
               },
               {
                 "type": 3,
                 "mapKey": [
-                  { "type": 1, "string": "key" },
-                  { "type": 1, "string": "read" },
-                  { "type": 1, "string": "write" },
-                  { "type": 1, "string": "execute" }
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
                 ],
                 "mapValue": [
-                  { "type": 1, "string": "dcAttribution.revoke" },
-                  { "type": 8, "boolean": false },
-                  { "type": 8, "boolean": false },
-                  { "type": 8, "boolean": true }
+                  {
+                    "type": 1,
+                    "string": "dcAttribution.revoke"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
                 ]
               },
               {
                 "type": 3,
                 "mapKey": [
-                  { "type": 1, "string": "key" },
-                  { "type": 1, "string": "read" },
-                  { "type": 1, "string": "write" },
-                  { "type": 1, "string": "execute" }
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
                 ],
                 "mapValue": [
-                  { "type": 1, "string": "dcAttribution.createDedupeEventId" },
-                  { "type": 8, "boolean": false },
-                  { "type": 8, "boolean": false },
-                  { "type": 8, "boolean": true }
+                  {
+                    "type": 1,
+                    "string": "dcAttribution.createDedupeEventId"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
                 ]
               }
             ]
@@ -622,53 +781,125 @@ ___WEB_PERMISSIONS___
               {
                 "type": 3,
                 "mapKey": [
-                  { "type": 1, "string": "consentType" },
-                  { "type": 1, "string": "read" },
-                  { "type": 1, "string": "write" }
+                  {
+                    "type": 1,
+                    "string": "consentType"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  }
                 ],
                 "mapValue": [
-                  { "type": 1, "string": "analytics_storage" },
-                  { "type": 8, "boolean": true },
-                  { "type": 8, "boolean": false }
+                  {
+                    "type": 1,
+                    "string": "analytics_storage"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  }
                 ]
               },
               {
                 "type": 3,
                 "mapKey": [
-                  { "type": 1, "string": "consentType" },
-                  { "type": 1, "string": "read" },
-                  { "type": 1, "string": "write" }
+                  {
+                    "type": 1,
+                    "string": "consentType"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  }
                 ],
                 "mapValue": [
-                  { "type": 1, "string": "ad_storage" },
-                  { "type": 8, "boolean": true },
-                  { "type": 8, "boolean": false }
+                  {
+                    "type": 1,
+                    "string": "ad_storage"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  }
                 ]
               },
               {
                 "type": 3,
                 "mapKey": [
-                  { "type": 1, "string": "consentType" },
-                  { "type": 1, "string": "read" },
-                  { "type": 1, "string": "write" }
+                  {
+                    "type": 1,
+                    "string": "consentType"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  }
                 ],
                 "mapValue": [
-                  { "type": 1, "string": "ad_user_data" },
-                  { "type": 8, "boolean": true },
-                  { "type": 8, "boolean": false }
+                  {
+                    "type": 1,
+                    "string": "ad_user_data"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  }
                 ]
               },
               {
                 "type": 3,
                 "mapKey": [
-                  { "type": 1, "string": "consentType" },
-                  { "type": 1, "string": "read" },
-                  { "type": 1, "string": "write" }
+                  {
+                    "type": 1,
+                    "string": "consentType"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  }
                 ],
                 "mapValue": [
-                  { "type": 1, "string": "ad_personalization" },
-                  { "type": 8, "boolean": true },
-                  { "type": 8, "boolean": false }
+                  {
+                    "type": 1,
+                    "string": "ad_personalization"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  }
                 ]
               }
             ]
@@ -692,35 +923,14 @@ ___WEB_PERMISSIONS___
           "key": "urlParts",
           "value": {
             "type": 1,
-            "string": "specific"
+            "string": "any"
           }
         },
         {
-          "key": "protocol",
+          "key": "queriesAllowed",
           "value": {
-            "type": 8,
-            "boolean": true
-          }
-        },
-        {
-          "key": "host",
-          "value": {
-            "type": 8,
-            "boolean": true
-          }
-        },
-        {
-          "key": "path",
-          "value": {
-            "type": 8,
-            "boolean": true
-          }
-        },
-        {
-          "key": "query",
-          "value": {
-            "type": 8,
-            "boolean": false
+            "type": 1,
+            "string": "any"
           }
         }
       ]
@@ -732,36 +942,113 @@ ___WEB_PERMISSIONS___
   }
 ]
 
-
 ___TESTS___
 
-{
-  "scenarios": [
-    {
-      "name": "Blocks script injection and marketing payload when ad_storage consent is denied",
-      "code": "const mockData = {\n  tenantKey: 'dcs_test_site',\n  collectorOrigin: 'https://app.definedchase.com',\n  eventName: 'purchase',\n  orderId: 'ORD-1001',\n  value: '149.00',\n  currency: 'EUR',\n  requireMarketingConsent: true\n};\nmock('isConsentGranted', (type) => type === 'analytics_storage');\nmock('getUrl', () => '/checkout/thank-you');\nmock('getTimestampMillis', () => 1765789200000);\nrunCode(mockData);\nassertApi('injectScript').wasNotCalled();\nassertApi('callInWindow').wasNotCalled();\nassertApi('gtmOnSuccess').wasCalled();"
-    },
-    {
-      "name": "Blocks script injection when analytics_storage consent is denied",
-      "code": "const mockData = {\n  tenantKey: 'dcs_test_site',\n  collectorOrigin: 'https://app.definedchase.com',\n  eventName: 'page_view',\n  requireMarketingConsent: false\n};\nmock('isConsentGranted', () => false);\nmock('copyFromWindow', () => undefined);\nmock('getUrl', () => '/landing');\nmock('getTimestampMillis', () => 1765789200000);\nrunCode(mockData);\nassertApi('injectScript').wasNotCalled();\nassertApi('gtmOnSuccess').wasCalled();"
-    },
-    {
-      "name": "Injects v1.js from default Defined Chase origin and dispatches consented purchase event",
-      "code": "const mockData = {\n  tenantKey: 'dcs_test_site',\n  collectorOrigin: 'https://app.definedchase.com',\n  eventName: 'purchase',\n  orderId: 'ORD-2042',\n  value: '199.50',\n  currency: 'EUR',\n  eventId: 'dc_purchase_ORD-2042',\n  requireMarketingConsent: true\n};\nmock('isConsentGranted', () => true);\nmock('copyFromWindow', () => undefined);\nmock('getUrl', () => '/thank-you');\nmock('getTimestampMillis', () => 1765789200000);\nmock('injectScript', (url, onSuccess) => {\n  assertThat(url).isEqualTo('https://app.definedchase.com/portal/dc-attribution/v1.js');\n  onSuccess();\n});\nmock('callInWindow', () => undefined);\nmock('setInWindow', () => true);\nrunCode(mockData);\nassertApi('injectScript').wasCalled();\nassertApi('callInWindow').wasCalledWith('dcAttribution.init', {\n  siteKey: 'dcs_test_site',\n  endpoint: 'https://app.definedchase.com/portal/api/v2/attribution/collect'\n});\nassertApi('gtmOnSuccess').wasCalled();"
-    },
-    {
-      "name": "Supports custom first-party Stape CNAME collector origin",
-      "code": "const mockData = {\n  tenantKey: 'dcs_test_site',\n  collectorOrigin: 'https://t.acme-eu.test',\n  eventName: 'page_view',\n  requireMarketingConsent: true\n};\nmock('isConsentGranted', () => true);\nmock('copyFromWindow', () => undefined);\nmock('getUrl', () => '/products');\nmock('getTimestampMillis', () => 1765789200000);\nmock('injectScript', (url, onSuccess) => {\n  assertThat(url).isEqualTo('https://t.acme-eu.test/dc-attribution/v1.js');\n  onSuccess();\n});\nmock('callInWindow', () => undefined);\nmock('setInWindow', () => true);\nrunCode(mockData);\nassertApi('injectScript').wasCalled();\nassertApi('callInWindow').wasCalledWith('dcAttribution.init', {\n  siteKey: 'dcs_test_site',\n  endpoint: 'https://t.acme-eu.test/dc-attribution/collect'\n});\nassertApi('gtmOnSuccess').wasCalled();"
-    },
-    {
-      "name": "Fails closed on insecure non-HTTPS collector origin",
-      "code": "const mockData = {\n  tenantKey: 'dcs_test_site',\n  collectorOrigin: 'http://insecure.example.com',\n  eventName: 'page_view',\n  requireMarketingConsent: true\n};\nmock('isConsentGranted', () => true);\nmock('getUrl', () => '/');\nmock('getTimestampMillis', () => 1765789200000);\nrunCode(mockData);\nassertApi('injectScript').wasNotCalled();\nassertApi('gtmOnFailure').wasCalled();"
-    }
-  ]
-}
-
+scenarios:
+- name: 'Blocks script injection and marketing payload when ad_storage consent is denied'
+  code: |-
+    const mockData = {
+      tenantKey: 'dcs_test_site',
+      collectorOrigin: 'https://app.definedchase.com',
+      eventName: 'purchase',
+      orderId: 'ORD-1001',
+      value: '149.00',
+      currency: 'EUR',
+      requireMarketingConsent: true
+    };
+    mock('isConsentGranted', (type) => type === 'analytics_storage');
+    mock('getUrl', () => '/checkout/thank-you');
+    mock('getTimestampMillis', () => 1765789200000);
+    runCode(mockData);
+    assertApi('injectScript').wasNotCalled();
+    assertApi('callInWindow').wasNotCalled();
+    assertApi('gtmOnSuccess').wasCalled();
+- name: 'Blocks script injection when analytics_storage consent is denied'
+  code: |-
+    const mockData = {
+      tenantKey: 'dcs_test_site',
+      collectorOrigin: 'https://app.definedchase.com',
+      eventName: 'page_view',
+      requireMarketingConsent: false
+    };
+    mock('isConsentGranted', () => false);
+    mock('copyFromWindow', () => undefined);
+    mock('getUrl', () => '/landing');
+    mock('getTimestampMillis', () => 1765789200000);
+    runCode(mockData);
+    assertApi('injectScript').wasNotCalled();
+    assertApi('gtmOnSuccess').wasCalled();
+- name: 'Injects v1.js from default Defined Chase origin and dispatches consented purchase event'
+  code: |-
+    const mockData = {
+      tenantKey: 'dcs_test_site',
+      collectorOrigin: 'https://app.definedchase.com',
+      eventName: 'purchase',
+      orderId: 'ORD-2042',
+      value: '199.50',
+      currency: 'EUR',
+      eventId: 'dc_purchase_ORD-2042',
+      requireMarketingConsent: true
+    };
+    mock('isConsentGranted', () => true);
+    mock('copyFromWindow', () => undefined);
+    mock('getUrl', () => '/thank-you');
+    mock('getTimestampMillis', () => 1765789200000);
+    mock('injectScript', (url, onSuccess) => {
+      assertThat(url).isEqualTo('https://app.definedchase.com/portal/dc-attribution/v1.js');
+      onSuccess();
+    });
+    mock('callInWindow', () => undefined);
+    mock('setInWindow', () => true);
+    runCode(mockData);
+    assertApi('injectScript').wasCalled();
+    assertApi('callInWindow').wasCalledWith('dcAttribution.init', {
+      siteKey: 'dcs_test_site',
+      endpoint: 'https://app.definedchase.com/portal/api/v2/attribution/collect'
+    });
+    assertApi('gtmOnSuccess').wasCalled();
+- name: 'Supports custom first-party Stape CNAME collector origin'
+  code: |-
+    const mockData = {
+      tenantKey: 'dcs_test_site',
+      collectorOrigin: 'https://t.acme-eu.test',
+      eventName: 'page_view',
+      requireMarketingConsent: true
+    };
+    mock('isConsentGranted', () => true);
+    mock('copyFromWindow', () => undefined);
+    mock('getUrl', () => '/products');
+    mock('getTimestampMillis', () => 1765789200000);
+    mock('injectScript', (url, onSuccess) => {
+      assertThat(url).isEqualTo('https://t.acme-eu.test/dc-attribution/v1.js');
+      onSuccess();
+    });
+    mock('callInWindow', () => undefined);
+    mock('setInWindow', () => true);
+    runCode(mockData);
+    assertApi('injectScript').wasCalled();
+    assertApi('callInWindow').wasCalledWith('dcAttribution.init', {
+      siteKey: 'dcs_test_site',
+      endpoint: 'https://t.acme-eu.test/dc-attribution/collect'
+    });
+    assertApi('gtmOnSuccess').wasCalled();
+- name: 'Fails closed on insecure non-HTTPS collector origin'
+  code: |-
+    const mockData = {
+      tenantKey: 'dcs_test_site',
+      collectorOrigin: 'http://insecure.example.com',
+      eventName: 'page_view',
+      requireMarketingConsent: true
+    };
+    mock('isConsentGranted', () => true);
+    mock('getUrl', () => '/');
+    mock('getTimestampMillis', () => 1765789200000);
+    runCode(mockData);
+    assertApi('injectScript').wasNotCalled();
+    assertApi('gtmOnFailure').wasCalled();
 
 ___NOTES___
 
 Defined Chase First-Party Pixel — Web GTM Community Template (v1.0.0).
 Maintained by Defined Chase (https://app.definedchase.com).
+
